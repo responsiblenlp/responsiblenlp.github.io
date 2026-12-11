@@ -1,0 +1,1214 @@
+<!doctype html>
+<!-- Interactive checklist built by Rayo Verweij (https://github.com/rayoverweij) -->
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#162638">
+	<meta name="description" content="A proposal for an updated ACL Responsible Research Checklist.">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="/src/style.css">
+	<title>ACL Responsible Research Checklist (proposed revision)</title>
+</head>
+
+<body>
+	<a class="skip-link" href="#checklist">Skip to checklist</a>
+
+	<header class="site-header" id="top">
+		<div class="shell header-row">
+			<p class="site-title"><a href="../">Rethinking the ACL Responsible NLP Research Checklist</a></p>
+			<nav class="header-links" aria-label="Site">
+				<a class="original-link" href="../">Project page</a>
+				<a class="original-link" href="https://aclrollingreview.org/responsibleNLPresearch/" target="_blank" rel="noopener noreferrer">
+					Original checklist
+					<svg class="external-link-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+				</a>
+			</nav>
+		</div>
+	</header>
+
+	<main class="shell" id="main-content">
+		<aside class="prototype-notice-slot" aria-label="About this webpage">
+			<div class="prototype-notice" id="prototype-notice">
+				<p class="notice-compact-text">Note: this is a prototype. This page is not formally affiliated with the ACL.</p>
+				<div class="notice-content">
+					<p class="notice-title">About this webpage</p>
+					<p>This is a prototype of a proposed update to the ACL Responsible Research Checklist (currently called Responsible NLP Research Checklist), described on the <a href="../">project page</a>. It is fully functional: you fill in the checklist as you would for your own ACL submission and generate a PDF at the bottom of the page.</p>
+					<p>Use the "See tracked changes" button to see how our revised checklist differs from the checklist as it exists at the time of writing (December 2026). In tracked changes mode, the webpage displays how the original questions map onto our proposed ones, and how the checklist has been edited. When paragraphs were directly edited, this is shown inline. In case of more significant rewrites, pieces of the original checklist that were reused are highlighted with numbered links that allow you to jump back and forth.</p>
+					<p class="disclaimer">This page is not formally affiliated with the ACL in any way.</p>
+				</div>
+			</div>
+		</aside>
+
+		<h1>ACL Responsible Research Checklist</h1>
+
+		<noscript>
+			You can read and fill in this checklist without JavaScript. Enable JavaScript to view tracked changes, save your progress, hide sections that do not apply, reset the form, and download your answers as a PDF.
+		</noscript>
+
+		<div class="workspace">
+			<aside class="sidebar">
+				<button type="button" id="toggle-changes" class="button button-secondary changes-toggle" aria-pressed="false">See tracked changes</button>
+				<button class="sidebar-menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar-navigation" hidden>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+					<span>Contents</span>
+				</button>
+				<div class="sidebar-navigation" id="sidebar-navigation">
+					<section class="sidebar-section contents-navigation" aria-labelledby="contents-title">
+						<h2 class="sidebar-title" id="contents-title">Contents</h2>
+						<nav id="checklist-navigation" aria-label="Checklist sections">
+							<ul class="section-links">
+								<li><a href="#introduction" data-section="introduction">Introduction</a></li>
+								<li><a href="#section-A" data-section="A">A. General questions</a></li>
+								<li><a href="#section-B" data-section="B">B. Scientific artifacts</a></li>
+								<li><a href="#section-C" data-section="C">C. Computational experiments</a></li>
+								<li><a href="#section-D" data-section="D">D. Human participants</a></li>
+								<li><a href="#section-E" data-section="E">E. AI assistants</a></li>
+								<li><a href="#download" data-section="download">Download PDF</a></li>
+							</ul>
+						</nav>
+					</section>
+					<section class="sidebar-section comparison-map" aria-labelledby="question-map-title" hidden>
+						<h2 class="sidebar-title" id="question-map-title">Question map</h2>
+						<nav id="comparison-map" aria-label="Question map"></nav>
+					</section>
+				</div>
+			</aside>
+
+			<div class="checklist-content">
+				<!-- Checklist introduction, copied from the Word document. -->
+				<div id="introduction" class="prose">
+					<p>
+						Authors submitting work to ACL venues are expected to adhere to the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a>, which outlines principles for human well-being, harm minimization, fairness, privacy and professional integrity. The ACL Responsible Research Checklist seeks to support the practical application of this Code of Ethics in three ways:
+					</p>
+					<ol>
+						<li>
+							Encouraging authors submitting work to ACL venues to reflect on and adopt best practices for responsible research;
+						</li>
+						<li>
+							Providing key information for reviewers and ethics reviewers, pre-empting common questions about ethical issues that would otherwise be asked during the author response period; and
+						</li>
+						<li>
+							Ensuring that all published ACL research meets necessary standards under the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a>.
+						</li>
+					</ol>
+					<p>
+						Multiple sources have informed the questions asked in the ACL Responsible Research Checklist (e.g., <a href="https://neurips.cc/Conferences/2021/PaperInformation/PaperChecklist" target="_blank" rel="noopener noreferrer">NeurIPS 2021 paper checklist</a>; <a href="https://aclanthology.org/2021.findings-emnlp.414.pdf" target="_blank" rel="noopener noreferrer">Rogers, Baldwin and Leins (2021)</a>; <a href="https://aclanthology.org/D19-1224.pdf" target="_blank" rel="noopener noreferrer">Dodge et al. (2019)</a>; and curated <a href="https://ethics.aclweb.org/resources/" target="_blank" rel="noopener noreferrer">ACL ethics resources</a>). The checklist includes sections about limitations and risks (A), scientific artifacts (B), computational experiments (C), research involving human participants (D), and AI usage disclosure (E).
+					</p>
+					<p>
+						Reviewers are asked to use the checklist information as one of the factors in their evaluation.
+					</p>
+				</div>
+
+				<details id="answering-guidelines" class="disclosure">
+					<summary>Guidelines for answering checklist questions</summary>
+					<div class="disclosure-content prose">
+						<p>
+							The checklist covers a wide range of topics, including matters of research design, institutional ethics approval, and research risks. Authors are strongly encouraged to review the checklist at the outset of their research projects to ensure awareness of responsible research standards and to prepare the necessary materials for inclusion in their submissions.
+						</p>
+						<p>
+							Each checklist question is framed in terms of transparency, e.g., 'Did you discuss [information].' For each checklist question:
+						</p>
+						<ul>
+							<li>
+								If you answer "Yes", indicate the section(s) where the information can be found in your paper. Note that you do not need to have a separate entitled section in the paper for each of the questions. Information about limitations for instance could be part of the conclusion. Several questions can indicate the same section (for instance, citation and license for data are likely going to appear in the same (sub)section of your paper).
+							</li>
+							<li>
+								If you answer "No" to the question, provide a justification for why, or the missing information.
+							</li>
+						</ul>
+						<p>
+							Answering "No" to a question is not inherently grounds for rejection, and we recognize that there are valid reasons why certain information may be omitted or inappropriate for a given study. However, such cases should be clearly justified and explained. Submissions with incomplete checklists—such as those which fail to provide required section references or justifications for omission of information—will be desk-rejected.
+						</p>
+						<p>
+							All supporting evidence can appear either in the main paper or the supplemental material.
+						</p>
+						<p>
+							We provide guidance on how to answer each of the checklist questions below.
+						</p>
+					</div>
+				</details>
+
+				<div class="form-toolbar">
+					<button type="button" id="reset" class="button button-secondary">Reset form</button>
+					<p id="save-status" role="status" aria-live="polite" aria-atomic="true">
+						Your progress is saved automatically in this browser.
+					</p>
+				</div>
+
+				<p id="section-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+				<!-- Edit the questions and guidelines directly below. Keep IDs and input names paired. -->
+				<form id="checklist" aria-label="Responsible research checklist" tabindex="-1">
+
+					<!-- Section A -->
+					<section class="checklist-section" id="section-A" aria-labelledby="A-title">
+						<div class="section-heading">
+							<h2 id="A-title">A. General Questions</h2>
+							<div class="section-intro prose">
+							</div>
+						</div>
+
+						<div class="section-questions" id="questions-A">
+							<article class="question" id="A1" aria-labelledby="A1-title">
+								<h3 id="A1-title">A1. Did you describe the limitations of your work?</h3>
+								<div class="question-intro prose">
+									<p>
+										Being transparent about the limitations of your work plays an important role in advancing research integrity and developing responsible research norms in the ACL community. It is now mandatory to include a limitations section, and failing to mention key limitations—such as implicit assumptions, the applicable scope of your findings, and any methodological constraints—will likely lead to paper rejection. Limitations do not count towards publication page limits.
+									</p>
+								</div>
+
+								<details id="guidelines-A1" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for A1</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Depending on the nature of your work, in your limitations section you might consider:
+										</p>
+										<ul>
+											<li>
+												Any strong assumptions and how robust any experimental results are to violations of these assumptions (e.g., independence assumptions, noiseless settings, model well-specification, asymptotic approximations only held locally). Reflect on how these assumptions might be violated in practice and what the implications would be.
+											</li>
+											<li>
+												The scope of your experimental design (e.g., if you only tested your approach on a few datasets, languages, or did a few runs; if you used automated test metrics or LLM-as-a-judge as proxies for quality, or used synthetic data which has not been validated). Reflect on how these factors influence your claims and the applicability of your research in other contexts.
+											</li>
+											<li>
+												If your paper relies on normative constructs (like 'bias', 'safety', 'hallucination' or 'toxicity'), have you explicitly defined and motivated these terms, and explained how your definitions shape your findings? See the discussion in <a href="https://aclanthology.org/2020.acl-main.485.pdf" target="_blank" rel="noopener noreferrer">Blodgett et al. (2020)</a>.
+											</li>
+											<li>
+												If your paper relied on human participants (e.g., as annotators or in crowdsourcing data or examples), how might annotator bias, lack of diversity, or recruitment setup impact the data they provide? How does this impact your findings?
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="A1-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="A1-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="A1-choice" value="No">
+												<span>No</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="A1-text">Section reference or explanation for A1</label>
+									<textarea id="A1-text" name="A1-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="A1"></span></p>
+									<p class="print-answer" data-print-text="A1"></p>
+								</div>
+							</article>
+
+							<article class="question" id="A2" aria-labelledby="A2-title">
+								<h3 id="A2-title">A2. Did you carefully consider and comprehensively discuss the risks of your work (such as dual use, fairness, or privacy considerations), and document efforts taken to mitigate these risks?</h3>
+								<div class="question-intro prose">
+									<p>
+										The ACL Code of Ethics requires us to give comprehensive and thorough evaluations of the possible risks and impacts of our work, whether direct or indirect. Research in NLP, even foundational research, can have long-term, downstream impacts on people and communities who use or are affected by NLP technologies. This question asks whether you have carefully considered which stakeholders could be impacted by your work, described who your work benefits and who it might harm, and explained how you mitigated these risks. Discussion of ethical considerations and risks does not count towards publication page limits.
+									</p>
+								</div>
+
+								<details id="guidelines-A2" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for A2</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Depending on the nature of your work, relevant risks to consider and discuss may include (but are not limited to):
+										</p>
+										<ul>
+											<li>
+												<strong>Dual use of artifacts.</strong> What benefits or harms arise when artifacts you create through this research—such as models, methods, code or datasets—are:
+												<ul>
+													<li>
+														Being used as intended and functioning correctly?
+													</li>
+													<li>
+														Being used as intended but giving incorrect results (e.g., hallucinations or translation errors that impact high-stakes decision making)?
+													</li>
+													<li>
+														Being intentionally or unintentionally misused (e.g., to spread disinformation, generate fake profiles, or facilitate surveillance)?
+													</li>
+												</ul>
+												You should clearly emphasize how your work is intended to be used and how you safeguarded any artifacts against misuse, citing previous work on relevant mitigation strategies such as gated release, security measures, and monitoring mechanisms (<a href="https://dl.acm.org/doi/pdf/10.1145/3593013.3593981" target="_blank" rel="noopener noreferrer">Solaiman, 2023</a>).
+											</li>
+											<li>
+												<strong>Environmental impact,</strong> such as high compute resource requirements, energy consumption, or carbon footprint associated with large-scale experiments and deployment (<a href="https://dl.acm.org/doi/10.1145/3725980" target="_blank" rel="noopener noreferrer">Hajiesmaili et al., 2025</a>).
+											</li>
+											<li>
+												<strong>Fairness considerations</strong>, such as research on technologies that could further disadvantage or exclude historically disadvantaged groups, or result in the under- or over-exposure of specific languages, topics, or applications at the expense of others (see <a href="https://aclanthology.org/P16-2096.pdf" target="_blank" rel="noopener noreferrer">Hovy and Spruit (2016)</a> and <a href="https://aclanthology.org/2021.emnlp-main.150.pdf" target="_blank" rel="noopener noreferrer">Dev et al. (2021)</a> for examples).
+											</li>
+											<li>
+												<strong>Privacy considerations</strong> (e.g., a paper on model/data stealing).
+											</li>
+											<li>
+												<strong>Security considerations</strong> (e.g., adversarial attacks). See discussion in <a href="https://aclanthology.org/2020.acl-main.261.pdf" target="_blank" rel="noopener noreferrer">Leins et al. (2020)</a> as examples.
+											</li>
+											<li>
+												<strong>Interaction harms </strong>(e.g., making computational systems more persuasive, addictive or emotionally deceptive through anthropomorphic features).
+											</li>
+										</ul>
+										<p>
+											Further guidance on discussing and mitigating risks is included later in the checklist, including risks associated with using or creating scientific artifacts (<a href="#section-B">Section B</a>), running computational experiments (<a href="#section-C">Section C</a>) and working with humans (<a href="#section-D">Section D</a>).
+										</p>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="A2-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="A2-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="A2-choice" value="No">
+												<span>No</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="A2-text">Section reference or explanation for A2</label>
+									<textarea id="A2-text" name="A2-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="A2"></span></p>
+									<p class="print-answer" data-print-text="A2"></p>
+								</div>
+							</article>
+
+						</div>
+					</section>
+
+					<!-- Section B -->
+					<section class="checklist-section" id="section-B" aria-labelledby="B-title">
+						<div class="section-heading">
+							<h2 id="B-title">B. Did you use or create scientific artifacts?</h2>
+							<div class="section-intro prose">
+								<p>
+									Scientific artifacts may include code, data, toolkits, models, designs, prototypes and software amongst other resources. Most ACL papers use or create scientific artifacts.
+								</p>
+							</div>
+							<div class="response">
+								<fieldset aria-labelledby="B-title">
+									<div class="choices">
+										<label class="choice">
+											<input type="radio" name="B-choice" value="Yes" aria-controls="questions-B">
+											<span>Yes</span>
+										</label>
+										<label class="choice">
+											<input type="radio" name="B-choice" value="No" aria-controls="questions-B">
+											<span>No</span>
+										</label>
+									</div>
+								</fieldset>
+							</div>
+							<div class="print-response">
+								<p><strong>Response:</strong> <span data-print-choice="B"></span></p>
+							</div>
+						</div>
+
+						<div class="section-questions" id="questions-B">
+							<article class="question" id="B1" aria-labelledby="B1-title">
+								<h3 id="B1-title">B1. Did you provide all relevant information about any pre-existing artifacts you used, including their creators, their license and distribution terms, and how your work respects the original intended use of the artefact?</h3>
+								<div class="question-intro prose">
+									<p>
+										It is vital that the original creators of artifacts that you use are properly credited, and that your use of these artifacts in your research respects their license and intended use. This aligns with the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a> principles on credit and attribution, as well as respecting existing rules and licenses. For example, data and pretrained models are typically released under a specified license that is compatible with the conditions under which access to data was granted for training, which limits permissible uses of those models.
+									</p>
+								</div>
+
+								<details id="guidelines-B1" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for B1</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											For any pre-existing artifacts that you use in your research, you should:
+										</p>
+										<ul>
+											<li>
+												Cite the original paper that produced the artifacts, citing all creators for composite artifacts like the <a href="https://gluebenchmark.com/" target="_blank" rel="noopener noreferrer">GLUE benchmark</a>. If possible, include a stable URL, and if applicable, state clearly the version of the artefact that you are using. State the name of the license (e.g., CC-BY 4.0) for each artefact. If you cannot find this information online, you should reach out to the creators to check whether your use of the artefact is consistent with the license or terms of use.
+											</li>
+											<li>
+												Ensure that your use is either consistent with the original intended use of the artefact (if it was specified), or that you clearly explain and justify any adaptations or deviations from this intended use (for example, adapting a dataset designed for a question answering task for jailbreaking experiments).
+											</li>
+										</ul>
+										<p>
+											You may find the following resources helpful:
+										</p>
+										<ul>
+											<li>
+												<a href="https://datasetfinder.co/blog/dataset-licences-explained" target="_blank" rel="noopener noreferrer">https://datasetfinder.co/blog/dataset-licences-explained</a>
+											</li>
+											<li>
+												<a href="https://www.bluebash.co/blog/understanding-hugging-face-ai-model-licensing-commercial-use/" target="_blank" rel="noopener noreferrer">https://www.bluebash.co/blog/understanding-hugging-face-ai-model-licensing-commercial-use/</a>
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="B1-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="B1-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="B1-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="B1-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="B1-text">Section reference or explanation for B1</label>
+									<textarea id="B1-text" name="B1-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="B1"></span></p>
+									<p class="print-answer" data-print-text="B1"></p>
+								</div>
+							</article>
+
+							<article class="question" id="B2" aria-labelledby="B2-title">
+								<h3 id="B2-title">B2. Did you discuss how you ensured that your creation and release of any novel artifacts adhere to the terms of use, copyright, or license of any resources you used in the process?</h3>
+								<div class="question-intro prose">
+									<p>
+										When creating or releasing new artifacts using external resources, you must ensure your work complies with the original terms of use, copyright and license conditions of those resources. You should specify terms of use for your novel artifacts which respect these original constraints, upholding the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a> principles on privacy, confidentiality and copyright. In particular, derivatives of data accessed for research purposes cannot be used outside of research contexts.
+									</p>
+								</div>
+
+								<details id="guidelines-B2" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for B2</span></summary>
+									<div class="disclosure-content prose">
+										<ul>
+											<li>
+												If you scraped or collected data from a particular source (e.g., website or social media API), state the copyright and terms of service of that source. Please note that some sources do not allow inference of protected categories like gender, sexual orientation, health status, etc.
+												<ul>
+													<li>
+														The data might be in the public domain and licensed for research purposes.
+													</li>
+													<li>
+														The data might be used with consent of its creators or copyright holders.
+													</li>
+												</ul>
+											</li>
+											<li>
+												If you scrape or collect data without consent or in contradiction of the terms of service of the source, you must clearly justify your legal basis for using it (e.g., research performed in the public interest under GDPR). If you are releasing assets, include a license, copyright information, and terms of use in the package.
+											</li>
+											<li>
+												If you are repackaging an existing dataset, state the original license as well as the one for the derived asset (if it has changed).
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="B2-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="B2-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="B2-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="B2-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="B2-text">Section reference or explanation for B2</label>
+									<textarea id="B2-text" name="B2-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="B2"></span></p>
+									<p class="print-answer" data-print-text="B2"></p>
+								</div>
+							</article>
+
+							<article class="question" id="B3" aria-labelledby="B3-title">
+								<h3 id="B3-title">B3. Did you provide adequate documentation of any novel artifacts you create, including documentation of the domains, languages, demographics, or tasks they support and represent?</h3>
+								<div class="question-intro prose">
+									<p>
+										Properly documenting novel artifacts clarifies their intended scope, operational boundaries, and representativeness, aligning with the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a> principles on transparency, avoiding harm and respecting diversity. Standardized frameworks like <a href="https://aclanthology.org/Q18-1041/" target="_blank" rel="noopener noreferrer">Data Statements (Bender and Friedman, 2018)</a>, <a href="https://dl.acm.org/doi/10.1145/3458723" target="_blank" rel="noopener noreferrer">Datasheets for Datasets (Gebru et al., 2021)</a>, or <a href="https://dl.acm.org/doi/10.1145/3287560.3287596" target="_blank" rel="noopener noreferrer">Model Cards (Mitchell et al., 2019)</a> provide effective templates for this purpose. This information should be included in the main paper, an appendix, or directly in the code repository.
+									</p>
+								</div>
+
+								<details id="guidelines-B3" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for B3</span></summary>
+									<div class="disclosure-content prose">
+										<ul>
+											<li>
+												Include relevant statistics like the number of samples and details of train / test / dev splits across languages.
+											</li>
+											<li>
+												Describe basic information about the data that was used, such as the domain of the text, any information about the demographics of authors or annotators, etc. Provide an explanation or justification if it is not appropriate to provide such information.
+											</li>
+											<li>
+												If you rely on synthetic data generation, document exactly how you created such data (e.g., prompts, model specifications, filtering criteria and validation metrics), and discuss the limitations of your approach.
+											</li>
+										</ul>
+										<p>
+											Here are some documentation toolkits you may find useful:
+										</p>
+										<ul>
+											<li>
+												Data statements: <a href="https://techpolicylab.uw.edu/data-statements/" target="_blank" rel="noopener noreferrer">https://techpolicylab.uw.edu/data-statements/</a>
+											</li>
+											<li>
+												Model cards (Hugging Face): <a href="https://huggingface.co/docs/hub/en/model-cards" target="_blank" rel="noopener noreferrer">https://huggingface.co/docs/hub/en/model-cards</a>
+											</li>
+											<li>
+												Dataset cards (Hugging Face): <a href="https://huggingface.co/docs/hub/en/datasets-cards" target="_blank" rel="noopener noreferrer">https://huggingface.co/docs/hub/en/datasets-cards</a>
+											</li>
+											<li>
+												Datasheets for datasets: <a href="https://dl.acm.org/doi/10.1145/3458723" target="_blank" rel="noopener noreferrer">https://dl.acm.org/doi/10.1145/3458723</a>
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="B3-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="B3-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="B3-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="B3-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="B3-text">Section reference or explanation for B3</label>
+									<textarea id="B3-text" name="B3-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="B3"></span></p>
+									<p class="print-answer" data-print-text="B3"></p>
+								</div>
+							</article>
+
+							<article class="question" id="B4" aria-labelledby="B4-title">
+								<h3 id="B4-title">B4. Did you discuss any risks associated with the public release of any novel artifacts you create (such as misuse, privacy leakage, or exposure to harmful content), and document the steps you took to mitigate these risks?</h3>
+								<div class="question-intro prose">
+									<p>
+										In line with the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a> principle of ‘Avoid Harm’, the release of new artifacts should be accompanied by careful consideration of the risks and benefits that such open-sourcing produces. While open-sourcing is appropriate for most artifacts produced in ACL research, in some cases, authors may choose not to release all or part of their artifacts; such decisions should be carefully explained and justified with reference to appropriate literature. Note that even if you use artifacts which purport to be safe or anonymous during your creation of novel artifacts, you are still responsible for carefully checking the original works.
+									</p>
+								</div>
+
+								<details id="guidelines-B4" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for B4</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Depending on the nature of your work, you should consider:
+										</p>
+										<ul>
+											<li>
+												<strong>Dual use risks: </strong>Clearly state the intended use of your artefact and the scope of its safe use, and document efforts you took to limit its potential misuse.
+											</li>
+											<li>
+												<strong>Exclusion risks: </strong>Discuss any harms that may arise as a result of the limitations of the methodology used to create the artefact, especially concerning marginalized / vulnerable populations. For example, if all annotators are from a particular demographic, the resulting artefact may overemphasize a certain perspective at the expense of others.
+											</li>
+											<li>
+												<strong>Privacy risks: </strong>If any personal data is collected or used, specify the standards applied for its storage and processing. Document the efforts you took to anonymize any data included in your artifacts and ensure that identification of individuals is impossible without significant effort.
+												<ul>
+													<li>
+														This might include removal or redaction of personally identifiable information, separation of author metadata from texts, removal of certain data points etc., but in some cases these measures will not sufficiently guarantee data subjects' privacy (see, for example, <a href="https://direct.mit.edu/coli/article-pdf/doi/10.1162/COLI.a.615/2587567/coli.a.615.pdf" target="_blank" rel="noopener noreferrer">Ochs &amp; Habernal (2026)</a>). You should explain why you chose these methods and note any possible shortcomings.
+													</li>
+													<li>
+														If anonymization is not possible or individuals remain identifiable, explain and justify why it is still appropriate to release the artefact, and specify how you mitigate the associated privacy risks.
+													</li>
+												</ul>
+											</li>
+											<li>
+												<strong>Exposure to harmful content: </strong>Explain how you ensured that your artifacts do not include harmful content—such as toxic, violent or explicit content—which could harm others who later encounter it when using or adapting your artifacts.
+												<ul>
+													<li>
+														Note that there are some settings where the existence of offensive content is not necessarily bad (e.g., swear words occur naturally in text), or part of the research question (i.e., about hate speech).
+													</li>
+													<li>
+														Note that the definition of 'toxic content' is subjective, and off the shelf classifiers may unfairly penalize content from certain demographic groups.
+													</li>
+												</ul>
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="B4-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="B4-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="B4-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="B4-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="B4-text">Section reference or explanation for B4</label>
+									<textarea id="B4-text" name="B4-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="B4"></span></p>
+									<p class="print-answer" data-print-text="B4"></p>
+								</div>
+							</article>
+
+						</div>
+					</section>
+
+					<!-- Section C -->
+					<section class="checklist-section" id="section-C" aria-labelledby="C-title">
+						<div class="section-heading">
+							<h2 id="C-title">C. Did you run computational experiments?</h2>
+							<div class="section-intro prose">
+								<p>
+									By this term, we mean empirical studies conducted using algorithms, models, or datasets to test hypotheses, analyze system behavior, or measure system performance.
+								</p>
+							</div>
+							<div class="response">
+								<fieldset aria-labelledby="C-title">
+									<div class="choices">
+										<label class="choice">
+											<input type="radio" name="C-choice" value="Yes" aria-controls="questions-C">
+											<span>Yes</span>
+										</label>
+										<label class="choice">
+											<input type="radio" name="C-choice" value="No" aria-controls="questions-C">
+											<span>No</span>
+										</label>
+									</div>
+								</fieldset>
+							</div>
+							<div class="print-response">
+								<p><strong>Response:</strong> <span data-print-choice="C"></span></p>
+							</div>
+						</div>
+
+						<div class="section-questions" id="questions-C">
+							<article class="question" id="C1" aria-labelledby="C1-title">
+								<h3 id="C1-title">C1. Did you report all relevant details about your experimental setup and results, such that readers can interpret and reproduce your work?</h3>
+								<div class="question-intro prose">
+									<p>
+										Clearly communicating your experimental setup is important for others to be able to interpret and apply your results, and to reproduce your work if appropriate. It also helps foster norms within ACL of transparency and research integrity, as laid out in the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a>. Key experimental details should be described in the main paper so that reviewers can understand your results, and you should include additional technical details in the appendices and/or in your code repository (if applicable).
+									</p>
+								</div>
+
+								<details id="guidelines-C1" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for C1</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Depending on the nature of your work, 'relevant details' that you should clearly report might include (but are not limited to):
+										</p>
+										<ul>
+											<li>
+												Descriptions of and citations or links for any datasets used for training, validation and testing, including the number of examples in train and the languages supported.
+											</li>
+											<li>
+												Details of any data processing steps, modifications or sampling techniques you applied.
+											</li>
+											<li>
+												Descriptions of any computational or language models you used, including justifications for their selection, the numbers of parameters, versions or sources and any relevant implementation details. This may include settings and hyperparameters, prompts, sampling methods (e.g., temperature or N-run sampling) and the computing infrastructure used to run the models you used (e.g., the types and sizes of GPUs, parallelization details etc.).
+											</li>
+											<li>
+												Relevant information about any hyperparameter search and best-found hyperparameter values (e.g., learning rate, regularization etc.).
+											</li>
+											<li>
+												Relevant implementation details and model and parameter settings of any existing packages you used (e.g., for preprocessing, normalization, or evaluation, such as NLTK, Spacy, ROUGE etc.), with clear citations of the relevant models and software packages.
+											</li>
+											<li>
+												Clear and transparent presentation of all relevant results, reporting clearly whether results are from single samples or averaged over multiple samples, such as multiple inference runs if using LLMs.
+											</li>
+											<li>
+												Appropriate descriptive or inferential statistics about your results, such as max/min/mean or error bars. You should also report model performance on any validation sets (if available) so others reproducing your work don't need to evaluate on the test set to confirm a reproduction.
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="C1-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="C1-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="C1-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="C1-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="C1-text">Section reference or explanation for C1</label>
+									<textarea id="C1-text" name="C1-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="C1"></span></p>
+									<p class="print-answer" data-print-text="C1"></p>
+								</div>
+							</article>
+
+							<article class="question" id="C2" aria-labelledby="C2-title">
+								<h3 id="C2-title">C2. Did you carefully consider and report the material resources your computational experiments required?</h3>
+								<div class="question-intro prose">
+									<p>
+										Much work published at ACL now requires considerable computational and financial resources. It is increasingly important to consider and clearly communicate these costs, thinking carefully about whether the environmental costs of such experiments can be truly considered to be in the public interest, as emphasized by the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a>. Reporting these details also allows others to estimate the resource costs associated with reproducing your work or implementing similar methods, and facilitates long-term reporting on sustainability in ACL publications.
+									</p>
+								</div>
+
+								<details id="guidelines-C2" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for C2</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Depending on the nature of your work, relevant considerations may include (but are not limited to):
+										</p>
+										<ul>
+											<li>
+												Reporting the number of GPU hours used, and providing an estimate of the energy costs of such usage on the infrastructure you use. You may want to use open-source toolkits to help you do this, such as <a href="https://wandb.ai/site/" target="_blank" rel="noopener noreferrer">https://wandb.ai/site/</a>. If you cannot provide exact figures, you should provide an estimate and explain why this is justifiable.
+											</li>
+											<li>
+												Reporting the numbers of tokens and associated financial costs of any API usage for proprietary models, and justification as to why open-source models were not appropriate for your work.
+											</li>
+											<li>
+												Providing justifications for working with or training models with considerable compute requirements, considering public interest and the environmental costs of doing so. For example, running experiments with very large models for minor or incremental results may require strong justification. You should explain why the model sizes or capabilities are appropriate to the task and why more efficient options were not explored.
+											</li>
+										</ul>
+										<p>
+											You might find the following resources useful:
+										</p>
+										<ul>
+											<li>
+												Towards Climate Awareness in NLP Research (<a href="https://aclanthology.org/2022.emnlp-main.159/" target="_blank" rel="noopener noreferrer">Hershcovich et al., 2022</a>).
+											</li>
+											<li>
+												Toward Environmentally Equitable AI (<a href="https://dl.acm.org/doi/10.1145/3725980" target="_blank" rel="noopener noreferrer">Hajiesmaili et al., 2025</a>).
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="C2-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="C2-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="C2-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="C2-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="C2-text">Section reference or explanation for C2</label>
+									<textarea id="C2-text" name="C2-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="C2"></span></p>
+									<p class="print-answer" data-print-text="C2"></p>
+								</div>
+							</article>
+
+						</div>
+					</section>
+
+					<!-- Section D -->
+					<section class="checklist-section" id="section-D" aria-labelledby="D-title">
+						<div class="section-heading">
+							<h2 id="D-title">D. Did you do research with human participants (including annotators or crowdworkers)?</h2>
+							<div class="section-intro prose">
+								<p>
+									Human participants may include both humans involved as direct subjects of the research (e.g., survey respondents, interviewees, or experiment participants) as well as humans who provided labor for the research process (e.g., annotators, crowdworkers, or citizen scientists).
+								</p>
+							</div>
+							<div class="response">
+								<fieldset aria-labelledby="D-title">
+									<div class="choices">
+										<label class="choice">
+											<input type="radio" name="D-choice" value="Yes" aria-controls="questions-D">
+											<span>Yes</span>
+										</label>
+										<label class="choice">
+											<input type="radio" name="D-choice" value="No" aria-controls="questions-D">
+											<span>No</span>
+										</label>
+									</div>
+								</fieldset>
+							</div>
+							<div class="print-response">
+								<p><strong>Response:</strong> <span data-print-choice="D"></span></p>
+							</div>
+						</div>
+
+						<div class="section-questions" id="questions-D">
+							<article class="question" id="D1" aria-labelledby="D1-title">
+								<h3 id="D1-title">D1. Was the data collection protocol approved by an ethics review board?</h3>
+								<div class="question-intro prose">
+									<p>
+										Depending on the country in which research is conducted, ethics review (e.g., from an IRB in the USA context) may be required for any research with human participants. Such mechanisms establish independent oversight and ensure researchers adhere to institutional standards. However, stating that you obtained approval from an ethics review board does not imply that the societal impact of the work does not need to be discussed (see <a href="#A2">Question A2</a> on risks).
+									</p>
+								</div>
+
+								<details id="guidelines-D1" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for D1</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											You should indicate (without breaking anonymity, in the first submission):
+										</p>
+										<ul>
+											<li>
+												Whether your research was approved by an ethics review board, and any relevant information about the level or conditions of such an approval.
+											</li>
+											<li>
+												Whether your research was determined exempt by an ethics review board, and on what basis.
+											</li>
+											<li>
+												Whether ethics approval was granted or deemed exempt in the country where the research was conducted, and—if not—a brief justification of the suitability of that ethics review board for evaluating local contextual risks in the research country.
+											</li>
+											<li>
+												Whether there is no ethics review board process which applies in your institutional context. In such cases, it may be useful to indicate alternative steps you took to ensure that your research complies with widely accepted best practices.
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="D1-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="D1-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D1-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D1-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="D1-text">Section reference or explanation for D1</label>
+									<textarea id="D1-text" name="D1-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="D1"></span></p>
+									<p class="print-answer" data-print-text="D1"></p>
+								</div>
+							</article>
+
+							<article class="question" id="D2" aria-labelledby="D2-title">
+								<h3 id="D2-title">D2. Did you report how you considered and mitigated any risks to participants?</h3>
+								<div class="question-intro prose">
+									<p>
+										Following several core ethical principles as set out in the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a>, including to avoid harm, to be honest and trustworthy, and to be fair and take action not to discriminate, it is of paramount importance to identify possible risks to your participants, inform your participants of them before you start, take all possible steps to mitigate them, and accurately report on their occurrence.
+									</p>
+								</div>
+
+								<details id="guidelines-D2" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for D2</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Potential risks to participants may include but are not limited to:
+										</p>
+										<ul>
+											<li>
+												<strong>Data privacy</strong>, especially when you collect or use any protected information (e.g., sexual orientation, religion, health data, or political views, which are described as 'sensitive' under the EU GDPR), or where leakage of data may cause physical or emotional harm, such as when working with trauma survivors or political activists.
+											</li>
+											<li>
+												<strong>Psychological harm</strong>, for example when annotators may be served offensive content.
+											</li>
+											<li>
+												<strong>Exploitation</strong>, especially when working with lower-resource languages or curating perspectives of specific under-represented communities.
+											</li>
+											<li>
+												<strong>Misrepresentation</strong>, especially when working with marginalized communities or in close collaboration with a small number of participants.
+											</li>
+										</ul>
+										<p>
+											Your discussion of risks should include:
+										</p>
+										<ul>
+											<li>
+												Which risks were identified prior to the study, how participants were informed of them, and which strategies were taken to mitigate them; and
+											</li>
+											<li>
+												Which risks occurred during the study, their impact on participants, what course of action was taken in response, and how this course of action was justified.
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="D2-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="D2-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D2-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D2-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="D2-text">Section reference or explanation for D2</label>
+									<textarea id="D2-text" name="D2-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="D2"></span></p>
+									<p class="print-answer" data-print-text="D2"></p>
+								</div>
+							</article>
+
+							<article class="question" id="D3" aria-labelledby="D3-title">
+								<h3 id="D3-title">D3. Did you report details on how you compensated participants and how you determined the compensation was appropriate, adequate, and fair?</h3>
+								<div class="question-intro prose">
+									<p>
+										Proper compensation respects the labor of participants, including outsourced workers such as annotators, in accordance with the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a>' principle of fairness. Note that even meeting a local minimum wage requirement may constitute exploitation and/or wage theft, if it fails to meet living wage standards or is substantially less than what similar work would have paid in other locations (see, for example, <a href="https://journals.sagepub.com/doi/10.1177/20594364261469825" target="_blank" rel="noopener noreferrer">Yousefi (2026)</a> and <a href="https://dl.acm.org/doi/10.1145/3772318.3791097" target="_blank" rel="noopener noreferrer">Kapania et al. (2026)</a>).
+									</p>
+								</div>
+
+								<details id="guidelines-D3" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for D3</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Depending on the nature of your work, your discussion should include:
+										</p>
+										<ul>
+											<li>
+												How you determined the amount of time a task would take.
+											</li>
+											<li>
+												If participants were compensated monetarily, the amount, currency, and payment method used; if not, what alternative compensation methods were used, and why they were appropriate for your context.
+											</li>
+											<li>
+												Any legal wage requirements in both your own country and/or in the country(ies) in which your research was conducted (for example, you could use <a href="https://wageindicator.org/" target="_blank" rel="noopener noreferrer">https://wageindicator.org/</a>). If you are paying participants less than the minimum wage in your own country or context, you should discuss why you feel this is appropriate or necessary.
+											</li>
+											<li>
+												Any relevant institutional or funding requirements for participant compensation that apply to your work.
+											</li>
+											<li>
+												Consideration of the scope and complexity of participants' contributions to your work. For example, work requiring specialist knowledge, expertise or language skills should be compensated accordingly.
+											</li>
+											<li>
+												How you determined any bonuses or additional compensation, or what happened if a participant completed only part of the task or work.
+											</li>
+											<li>
+												Whether and how you shared the findings with participants, if possible, or any other benefits of the study that were shared with them.
+											</li>
+											<li>
+												If working with a specific group or community, whether you are a member of that group or the nature of your relationship to them, and whether you discussed appropriate compensation with them prior to the study.
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="D3-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="D3-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D3-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D3-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="D3-text">Section reference or explanation for D3</label>
+									<textarea id="D3-text" name="D3-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="D3"></span></p>
+									<p class="print-answer" data-print-text="D3"></p>
+								</div>
+							</article>
+
+							<article class="question" id="D4" aria-labelledby="D4-title">
+								<h3 id="D4-title">D4. Did you discuss how you obtained informed consent from people whose data you're using and/or curating?</h3>
+								<div class="question-intro prose">
+									<p>
+										Obtaining informed consent from participants protects their autonomy by ensuring they fully understand the procedures, risks, and benefits of the research as well as their rights during it before agreeing to participate. In accordance with the <a href="https://www.aclweb.org/portal/content/acl-code-ethics" target="_blank" rel="noopener noreferrer">ACL Code of Ethics</a>, it minimizes potential harm to those involved, fosters trust between researchers and participants, and safeguards the integrity of the research.
+									</p>
+								</div>
+
+								<details id="guidelines-D4" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for D4</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Depending on the nature of your work, your discussion should include:
+										</p>
+										<ul>
+											<li>
+												How you explained to participants how their data would be used and securely stored, including whether it would be processed by any third-parties (e.g., hosted on third-party services or processed by non-locally hosted models), and for how long their data would be retained.
+											</li>
+											<li>
+												How you explained to participants any risks and/or benefits of the research that may have influenced their decision to consent.
+											</li>
+											<li>
+												How you explained to participants their rights to withdraw and whether this withdrawal was limited to a certain timeframe (e.g., before anonymization of data).
+											</li>
+											<li>
+												How you offered participants the opportunity to ask any questions they might have had about any of these details before consenting.
+											</li>
+											<li>
+												If you could not obtain full consent from participants before starting (e.g., because the study included an element of deception), why this was ethically justifiable and what measures you took to fully inform participants during or after the study.
+											</li>
+											<li>
+												If you were working with vulnerable populations (e.g., children, people with particular disabilities), from whom you obtained consent on behalf of your participants, and, if possible, how you obtained their assent to participate.
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="D4-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="D4-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D4-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D4-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="D4-text">Section reference or explanation for D4</label>
+									<textarea id="D4-text" name="D4-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="D4"></span></p>
+									<p class="print-answer" data-print-text="D4"></p>
+								</div>
+							</article>
+
+							<article class="question" id="D5" aria-labelledby="D5-title">
+								<h3 id="D5-title">D5. Did you describe your participant sample, recruitment methods, and participant instructions to contextualize your findings and their generalizability?
+								</h3>
+								<div class="question-intro prose">
+									<p>
+										Reporting how you sampled, recruited, and instructed participants allows others to correctly situate your research, understand its scope and generalizability, and interpret and apply your findings. If you claim that your findings are representative of a population, this should be evidenced with sufficient demographic data; if not, you should describe the limitations of your recruitment practices and experimental setup and how these impact the generalizability of your findings.
+									</p>
+								</div>
+
+								<details id="guidelines-D5" class="disclosure question-guidelines">
+									<summary>Guidelines<span class="sr-only"> for D5</span></summary>
+									<div class="disclosure-content prose">
+										<p>
+											Depending on the nature of your work, you should:
+										</p>
+										<ul>
+											<li>
+												Discuss whether demographic reporting is appropriate in your research.
+												<ul>
+													<li>
+														If so, justify which demographic variables are relevant, how you collected them from participants, and include them, for example as part of a data statement (see <a href="https://aclanthology.org/Q18-1041.pdf" target="_blank" rel="noopener noreferrer">Bender and Friedman (2018)</a>).
+													</li>
+													<li>
+														If not, provide a clear rationale (for example, when working with marginalized groups for whom disclosing such information may be a risk in and of itself, or when there is a risk of re-identification due to small sample sizes).
+													</li>
+												</ul>
+											</li>
+											<li>
+												Describe clearly how you recruited participants and how this might impact the scope or generalizability of your findings. For instance, if you used a specific crowdsourcing platform, or recruited from a specific community (e.g., university students), you should describe and justify these choices.
+											</li>
+											<li>
+												Provide the complete instructions and task materials given to participants, including any relevant details of interface setup or data collection procedures where relevant to the experimental design.
+											</li>
+										</ul>
+									</div>
+								</details>
+
+								<div class="response">
+									<fieldset aria-labelledby="D5-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="D5-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D5-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="D5-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="D5-text">Section reference or explanation for D5</label>
+									<textarea id="D5-text" name="D5-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="D5"></span></p>
+									<p class="print-answer" data-print-text="D5"></p>
+								</div>
+							</article>
+
+						</div>
+					</section>
+
+					<!-- Section E -->
+					<section class="checklist-section" id="section-E" aria-labelledby="E-title">
+						<div class="section-heading">
+							<h2 id="E-title">E. Did you use AI assistants (e.g., ChatGPT, Copilot) in your research, coding, or writing?</h2>
+							<div class="section-intro prose">
+							</div>
+							<div class="response">
+								<fieldset aria-labelledby="E-title">
+									<div class="choices">
+										<label class="choice">
+											<input type="radio" name="E-choice" value="Yes" aria-controls="questions-E">
+											<span>Yes</span>
+										</label>
+										<label class="choice">
+											<input type="radio" name="E-choice" value="No" aria-controls="questions-E">
+											<span>No</span>
+										</label>
+									</div>
+								</fieldset>
+							</div>
+							<div class="print-response">
+								<p><strong>Response:</strong> <span data-print-choice="E"></span></p>
+							</div>
+						</div>
+
+						<div class="section-questions" id="questions-E">
+							<article class="question" id="E1" aria-labelledby="E1-title">
+								<h3 id="E1-title">E1. If you used any AI assistants, did you include information about your use?</h3>
+								<div class="question-intro prose">
+									<p>
+										For yes, provide a section number, or include your elaboration directly in the checklist response. For no (i.e., if you did not disclose your AI use), justify why not. Any use of AI assistants has to conform with the <a href="https://www.aclweb.org/adminwiki/index.php/ACL_Policy_on_Publication_Ethics#Guidelines_for_Generative_Assistance_in_Authorship" target="_blank" rel="noopener noreferrer">ACL Policy on Publication Ethics</a>, especially with respect to authorship criteria.
+									</p>
+								</div>
+
+								<div class="response">
+									<fieldset aria-labelledby="E1-title">
+										<div class="choices">
+											<label class="choice">
+												<input type="radio" name="E1-choice" value="Yes">
+												<span>Yes</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="E1-choice" value="No">
+												<span>No</span>
+											</label>
+											<label class="choice">
+												<input type="radio" name="E1-choice" value="Not applicable">
+												<span>Not applicable</span>
+											</label>
+										</div>
+									</fieldset>
+									<label class="writing-label" for="E1-text">Section reference or explanation for E1</label>
+									<textarea id="E1-text" name="E1-text" rows="4" spellcheck="true"></textarea>
+								</div>
+								<div class="print-response">
+									<p><strong>Response:</strong> <span data-print-choice="E1"></span></p>
+									<p class="print-answer" data-print-text="E1"></p>
+								</div>
+							</article>
+
+						</div>
+					</section>
+				</form>
+
+				<section id="download" class="download-panel" aria-labelledby="download-title">
+					<h2 id="download-title">Download PDF</h2>
+					<div class="prose">
+						<p>
+							Click to download a PDF copy of your responses for inclusion with your submission. You may also use your browser's print dialog to save a PDF.
+						</p>
+					</div>
+					<button type="button" id="download-pdf" class="button button-primary">Download PDF</button>
+					<p id="pdf-status" role="status" aria-live="polite" aria-atomic="true"></p>
+					<div id="print-fallback" hidden>
+						<p>You can also use your browser's print dialog to save a PDF.</p>
+						<button id="print-pdf" class="button button-secondary" type="button">Print / Save as PDF</button>
+					</div>
+				</section>
+			</div>
+			<div id="comparison-content" class="comparison-content" hidden></div>
+		</div>
+
+		<aside id="credits" class="credits-notice" aria-labelledby="credits-title">
+			<h2 id="credits-title">Credits</h2>
+			<p>The original checklist was developed by Marine Carpuat, Marie-Catherine de Marneffe, and Ivan Vladimir Meza Ruiz, the NAACL 2022 program chairs, working with Jesse Dodge, and with the ARR editors in chief. Additional input was provided by the other NAACL 2022 reproducibility chairs, Margot Mieskes, Anna Rogers, and the ACL Ethics Committee. Updated for ARR October 2024 cycle by Anna Rogers, based on discussions with ARR board.</p>
+			<p>This revised version draws on a qualitative analysis of the current checklist and its guidelines. The reasoning behind each change is described on the <a href="../#checklist">project page</a>.</p>
+		</aside>
+	</main>
+
+	<footer class="site-footer">
+		<div class="shell footer-content">
+			<div class="prose">
+				<p><strong>Rethinking the ACL Responsible NLP Research Checklist: An Interdisciplinary Review with Recommendations</strong></p>
+				<p>This prototype is a proposal and is not formally affiliated with the ACL.</p>
+			</div>
+			<div class="prose">
+				<p><strong>Links</strong></p>
+				<p><a href="../">Project page</a> &middot; <a href="https://aclrollingreview.org/responsibleNLPresearch/" target="_blank" rel="noopener noreferrer">Original ACL checklist</a> &middot; <a href="#top">Back to top</a></p>
+			</div>
+		</div>
+		<div class="shell footer-credit">
+			<p>Built by <a href="https://github.com/rayoverweij" target="_blank" rel="noopener noreferrer">Rayo Verweij</a>.</p>
+		</div>
+	</footer>
+
+	<p class="sr-only" id="comparison-status" role="status" aria-live="polite" aria-atomic="true"></p>
+
+	<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+		<h2 id="reset-title">Reset your checklist?</h2>
+		<p id="reset-description">
+			This will remove all your answers and saved checklist progress from this browser. Download a PDF first if you want to keep a copy.
+		</p>
+		<div class="dialog-actions">
+			<button id="cancel-reset" type="button" class="button button-secondary" autofocus>Cancel</button>
+			<button id="confirm-reset" type="button" class="button button-danger">Reset progress</button>
+		</div>
+	</dialog>
+
+	<script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
